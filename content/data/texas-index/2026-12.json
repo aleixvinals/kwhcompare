@@ -1,0 +1,1019 @@
+{
+ "month": "2026-12",
+ "fetched": "2026-12-11T16:31Z",
+ "source": "Power to Choose (powertochoose.org), Public Utility Commission of Texas",
+ "all_listings": 949,
+ "prepaid": 25,
+ "time_of_use": 41,
+ "statewide": {
+  "plans": 788,
+  "providers": 41,
+  "median": [
+   13.6,
+   12.7,
+   12.6
+  ],
+  "p10": [
+   10.9,
+   9.9,
+   10.2
+  ],
+  "min": [
+   9.5,
+   5.7,
+   8.2
+  ],
+  "fixed_share": 92.5,
+  "min_usage_share": 8.4,
+  "min_usage_median_500_vs_1000": 2.48,
+  "bait_in_top10": 10,
+  "terms": {
+   "1-6": 220,
+   "7-12": 269,
+   "13-24": 209,
+   "25+": 80
+  },
+  "cheapest_1000": [
+   {
+    "tdu": "aepc",
+    "rep": "AP GAS & ELECTRIC (TX) LLC",
+    "plan": "Simple Saver 3",
+    "term": 3,
+    "p500": 18.5,
+    "p1000": 5.7,
+    "p2000": 11.8,
+    "min_usage": true,
+    "rate_type": "fixed"
+   },
+   {
+    "tdu": "aepc",
+    "rep": "AP GAS & ELECTRIC (TX) LLC",
+    "plan": "SimpleSaver 12",
+    "term": 12,
+    "p500": 18.6,
+    "p1000": 5.8,
+    "p2000": 11.9,
+    "min_usage": true,
+    "rate_type": "fixed"
+   },
+   {
+    "tdu": "aepc",
+    "rep": "CHARIOT ENERGY",
+    "plan": "GridPlus 12",
+    "term": 12,
+    "p500": 18.7,
+    "p1000": 5.8,
+    "p2000": 11.9,
+    "min_usage": true,
+    "rate_type": "fixed"
+   },
+   {
+    "tdu": "aepc",
+    "rep": "GEXA ENERGY",
+    "plan": "Gexa Choice Plus 12",
+    "term": 12,
+    "p500": 18.7,
+    "p1000": 5.8,
+    "p2000": 11.9,
+    "min_usage": true,
+    "rate_type": "fixed"
+   },
+   {
+    "tdu": "aepn",
+    "rep": "GEXA ENERGY",
+    "plan": "Gexa Choice Plus 12",
+    "term": 12,
+    "p500": 18.8,
+    "p1000": 5.9,
+    "p2000": 12.0,
+    "min_usage": true,
+    "rate_type": "fixed"
+   }
+  ],
+  "cheapest_steady": [
+   {
+    "tdu": "aepc",
+    "rep": "Ranchero Power",
+    "plan": "No Contract Advantage",
+    "term": 1,
+    "p500": 9.5,
+    "p1000": 8.6,
+    "p2000": 8.2,
+    "min_usage": false,
+    "rate_type": "variable"
+   },
+   {
+    "tdu": "aepc",
+    "rep": "SOUTHERN FEDERAL POWER LLC",
+    "plan": "Variable Advantage",
+    "term": 1,
+    "p500": 9.5,
+    "p1000": 8.6,
+    "p2000": 8.2,
+    "min_usage": false,
+    "rate_type": "variable"
+   },
+   {
+    "tdu": "aepc",
+    "rep": "Octopus Energy",
+    "plan": "Octo Simple 3",
+    "term": 3,
+    "p500": 9.5,
+    "p1000": 9.7,
+    "p2000": 9.8,
+    "min_usage": false,
+    "rate_type": "fixed"
+   },
+   {
+    "tdu": "aepc",
+    "rep": "RHYTHM",
+    "plan": "Digital Choice 3",
+    "term": 3,
+    "p500": 9.6,
+    "p1000": 9.7,
+    "p2000": 9.8,
+    "min_usage": false,
+    "rate_type": "fixed"
+   },
+   {
+    "tdu": "aepc",
+    "rep": "Energy Texas",
+    "plan": "No Bull 3",
+    "term": 3,
+    "p500": 9.6,
+    "p1000": 9.7,
+    "p2000": 9.8,
+    "min_usage": false,
+    "rate_type": "fixed"
+   }
+  ]
+ },
+ "tdus": {
+  "oncor": {
+   "plans": 164,
+   "providers": 41,
+   "median": [
+    13.7,
+    13.0,
+    12.8
+   ],
+   "p10": [
+    11.3,
+    10.1,
+    10.53
+   ],
+   "min": [
+    10.5,
+    6.2,
+    9.5
+   ],
+   "fixed_share": 92.7,
+   "min_usage_share": 8.5,
+   "min_usage_median_500_vs_1000": 2.59,
+   "bait_in_top10": 8,
+   "terms": {
+    "1-6": 46,
+    "7-12": 55,
+    "13-24": 43,
+    "25+": 18
+   },
+   "cheapest_1000": [
+    {
+     "tdu": "oncor",
+     "rep": "Budget Power",
+     "plan": "Prime 12",
+     "term": 12,
+     "p500": 19.1,
+     "p1000": 6.2,
+     "p2000": 12.2,
+     "min_usage": true,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "oncor",
+     "rep": "AP GAS & ELECTRIC (TX) LLC",
+     "plan": "Simple Saver 3",
+     "term": 3,
+     "p500": 19.1,
+     "p1000": 6.2,
+     "p2000": 12.2,
+     "min_usage": true,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "oncor",
+     "rep": "GEXA ENERGY",
+     "plan": "Gexa Choice Plus 12",
+     "term": 12,
+     "p500": 19.2,
+     "p1000": 6.3,
+     "p2000": 12.4,
+     "min_usage": true,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "oncor",
+     "rep": "AP GAS & ELECTRIC (TX) LLC",
+     "plan": "SimpleSaver 12",
+     "term": 12,
+     "p500": 19.2,
+     "p1000": 6.3,
+     "p2000": 12.3,
+     "min_usage": true,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "oncor",
+     "rep": "CHARIOT ENERGY",
+     "plan": "GridPlus 12",
+     "term": 12,
+     "p500": 19.9,
+     "p1000": 7.0,
+     "p2000": 13.1,
+     "min_usage": true,
+     "rate_type": "fixed"
+    }
+   ],
+   "cheapest_steady": [
+    {
+     "tdu": "oncor",
+     "rep": "Companion Energy",
+     "plan": "Companion Pro + Perks 3",
+     "term": 3,
+     "p500": 10.5,
+     "p1000": 10.1,
+     "p2000": 9.9,
+     "min_usage": false,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "oncor",
+     "rep": "FRONTIER UTILITIES",
+     "plan": "Frontier Power Saver 3",
+     "term": 3,
+     "p500": 10.5,
+     "p1000": 10.1,
+     "p2000": 9.9,
+     "min_usage": false,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "oncor",
+     "rep": "GEXA ENERGY",
+     "plan": "Gexa Eco Choice 3",
+     "term": 3,
+     "p500": 10.5,
+     "p1000": 10.1,
+     "p2000": 9.9,
+     "min_usage": false,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "oncor",
+     "rep": "JUST ENERGY",
+     "plan": "Sustainable Living Bundle - 3",
+     "term": 3,
+     "p500": 10.8,
+     "p1000": 10.0,
+     "p2000": 9.6,
+     "min_usage": false,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "oncor",
+     "rep": "CIRRO ENERGY",
+     "plan": "Smart Simple 4",
+     "term": 4,
+     "p500": 10.9,
+     "p1000": 10.0,
+     "p2000": 9.5,
+     "min_usage": false,
+     "rate_type": "fixed"
+    }
+   ]
+  },
+  "cnp": {
+   "plans": 162,
+   "providers": 41,
+   "median": [
+    13.6,
+    12.9,
+    12.7
+   ],
+   "p10": [
+    11.2,
+    10.2,
+    10.2
+   ],
+   "min": [
+    10.3,
+    6.2,
+    9.3
+   ],
+   "fixed_share": 92.6,
+   "min_usage_share": 9.3,
+   "min_usage_median_500_vs_1000": 2.45,
+   "bait_in_top10": 10,
+   "terms": {
+    "1-6": 44,
+    "7-12": 56,
+    "13-24": 43,
+    "25+": 17
+   },
+   "cheapest_1000": [
+    {
+     "tdu": "cnp",
+     "rep": "AP GAS & ELECTRIC (TX) LLC",
+     "plan": "Simple Saver 3",
+     "term": 3,
+     "p500": 19.2,
+     "p1000": 6.2,
+     "p2000": 12.2,
+     "min_usage": true,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "cnp",
+     "rep": "Budget Power",
+     "plan": "Prime 12",
+     "term": 12,
+     "p500": 19.2,
+     "p1000": 6.2,
+     "p2000": 12.2,
+     "min_usage": true,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "cnp",
+     "rep": "AP GAS & ELECTRIC (TX) LLC",
+     "plan": "SimpleSaver 12",
+     "term": 12,
+     "p500": 19.3,
+     "p1000": 6.3,
+     "p2000": 12.3,
+     "min_usage": true,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "cnp",
+     "rep": "GEXA ENERGY",
+     "plan": "Gexa Choice Plus 12",
+     "term": 12,
+     "p500": 19.3,
+     "p1000": 6.3,
+     "p2000": 12.3,
+     "min_usage": true,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "cnp",
+     "rep": "CHARIOT ENERGY",
+     "plan": "GridPlus 12",
+     "term": 12,
+     "p500": 19.9,
+     "p1000": 6.9,
+     "p2000": 12.9,
+     "min_usage": true,
+     "rate_type": "fixed"
+    }
+   ],
+   "cheapest_steady": [
+    {
+     "tdu": "cnp",
+     "rep": "Octopus Energy",
+     "plan": "Octo Simple 3",
+     "term": 3,
+     "p500": 10.3,
+     "p1000": 10.3,
+     "p2000": 10.3,
+     "min_usage": false,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "cnp",
+     "rep": "GEXA ENERGY",
+     "plan": "Gexa Eco Choice 3",
+     "term": 3,
+     "p500": 10.7,
+     "p1000": 10.2,
+     "p2000": 10.0,
+     "min_usage": false,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "cnp",
+     "rep": "Ranchero Power",
+     "plan": "No Contract Advantage",
+     "term": 1,
+     "p500": 10.7,
+     "p1000": 9.7,
+     "p2000": 9.3,
+     "min_usage": false,
+     "rate_type": "variable"
+    },
+    {
+     "tdu": "cnp",
+     "rep": "SOUTHERN FEDERAL POWER LLC",
+     "plan": "Variable Advantage",
+     "term": 1,
+     "p500": 10.7,
+     "p1000": 9.7,
+     "p2000": 9.3,
+     "min_usage": false,
+     "rate_type": "variable"
+    },
+    {
+     "tdu": "cnp",
+     "rep": "Companion Energy",
+     "plan": "Companion Pro + Perks 3",
+     "term": 3,
+     "p500": 10.7,
+     "p1000": 10.2,
+     "p2000": 10.0,
+     "min_usage": false,
+     "rate_type": "fixed"
+    }
+   ]
+  },
+  "aepc": {
+   "plans": 156,
+   "providers": 40,
+   "median": [
+    12.4,
+    11.75,
+    11.7
+   ],
+   "p10": [
+    10.3,
+    9.5,
+    9.7
+   ],
+   "min": [
+    9.5,
+    5.7,
+    8.2
+   ],
+   "fixed_share": 92.3,
+   "min_usage_share": 7.7,
+   "min_usage_median_500_vs_1000": 2.75,
+   "bait_in_top10": 8,
+   "terms": {
+    "1-6": 45,
+    "7-12": 52,
+    "13-24": 41,
+    "25+": 16
+   },
+   "cheapest_1000": [
+    {
+     "tdu": "aepc",
+     "rep": "AP GAS & ELECTRIC (TX) LLC",
+     "plan": "Simple Saver 3",
+     "term": 3,
+     "p500": 18.5,
+     "p1000": 5.7,
+     "p2000": 11.8,
+     "min_usage": true,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "aepc",
+     "rep": "AP GAS & ELECTRIC (TX) LLC",
+     "plan": "SimpleSaver 12",
+     "term": 12,
+     "p500": 18.6,
+     "p1000": 5.8,
+     "p2000": 11.9,
+     "min_usage": true,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "aepc",
+     "rep": "CHARIOT ENERGY",
+     "plan": "GridPlus 12",
+     "term": 12,
+     "p500": 18.7,
+     "p1000": 5.8,
+     "p2000": 11.9,
+     "min_usage": true,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "aepc",
+     "rep": "GEXA ENERGY",
+     "plan": "Gexa Choice Plus 12",
+     "term": 12,
+     "p500": 18.7,
+     "p1000": 5.8,
+     "p2000": 11.9,
+     "min_usage": true,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "aepc",
+     "rep": "Express Energy",
+     "plan": "Flash Value 12",
+     "term": 12,
+     "p500": 18.8,
+     "p1000": 6.0,
+     "p2000": 12.1,
+     "min_usage": true,
+     "rate_type": "fixed"
+    }
+   ],
+   "cheapest_steady": [
+    {
+     "tdu": "aepc",
+     "rep": "Ranchero Power",
+     "plan": "No Contract Advantage",
+     "term": 1,
+     "p500": 9.5,
+     "p1000": 8.6,
+     "p2000": 8.2,
+     "min_usage": false,
+     "rate_type": "variable"
+    },
+    {
+     "tdu": "aepc",
+     "rep": "SOUTHERN FEDERAL POWER LLC",
+     "plan": "Variable Advantage",
+     "term": 1,
+     "p500": 9.5,
+     "p1000": 8.6,
+     "p2000": 8.2,
+     "min_usage": false,
+     "rate_type": "variable"
+    },
+    {
+     "tdu": "aepc",
+     "rep": "Octopus Energy",
+     "plan": "Octo Simple 3",
+     "term": 3,
+     "p500": 9.5,
+     "p1000": 9.7,
+     "p2000": 9.8,
+     "min_usage": false,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "aepc",
+     "rep": "RHYTHM",
+     "plan": "Digital Choice 3",
+     "term": 3,
+     "p500": 9.6,
+     "p1000": 9.7,
+     "p2000": 9.8,
+     "min_usage": false,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "aepc",
+     "rep": "Energy Texas",
+     "plan": "No Bull 3",
+     "term": 3,
+     "p500": 9.6,
+     "p1000": 9.7,
+     "p2000": 9.8,
+     "min_usage": false,
+     "rate_type": "fixed"
+    }
+   ]
+  },
+  "aepn": {
+   "plans": 156,
+   "providers": 40,
+   "median": [
+    13.15,
+    12.3,
+    12.2
+   ],
+   "p10": [
+    10.6,
+    9.8,
+    9.6
+   ],
+   "min": [
+    10.1,
+    5.9,
+    9.1
+   ],
+   "fixed_share": 92.3,
+   "min_usage_share": 7.7,
+   "min_usage_median_500_vs_1000": 2.67,
+   "bait_in_top10": 7,
+   "terms": {
+    "1-6": 44,
+    "7-12": 53,
+    "13-24": 41,
+    "25+": 16
+   },
+   "cheapest_1000": [
+    {
+     "tdu": "aepn",
+     "rep": "GEXA ENERGY",
+     "plan": "Gexa Choice Plus 12",
+     "term": 12,
+     "p500": 18.8,
+     "p1000": 5.9,
+     "p2000": 12.0,
+     "min_usage": true,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "aepn",
+     "rep": "CHARIOT ENERGY",
+     "plan": "GridPlus 12",
+     "term": 12,
+     "p500": 18.8,
+     "p1000": 5.9,
+     "p2000": 12.0,
+     "min_usage": true,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "aepn",
+     "rep": "AP GAS & ELECTRIC (TX) LLC",
+     "plan": "SimpleSaver 12",
+     "term": 12,
+     "p500": 18.7,
+     "p1000": 5.9,
+     "p2000": 12.0,
+     "min_usage": true,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "aepn",
+     "rep": "Express Energy",
+     "plan": "Flash Value 18",
+     "term": 18,
+     "p500": 18.8,
+     "p1000": 6.0,
+     "p2000": 12.1,
+     "min_usage": true,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "aepn",
+     "rep": "Express Energy",
+     "plan": "Flash Value 12",
+     "term": 12,
+     "p500": 18.8,
+     "p1000": 6.0,
+     "p2000": 12.1,
+     "min_usage": true,
+     "rate_type": "fixed"
+    }
+   ],
+   "cheapest_steady": [
+    {
+     "tdu": "aepn",
+     "rep": "FRONTIER UTILITIES",
+     "plan": "Frontier Power Saver 3",
+     "term": 3,
+     "p500": 10.1,
+     "p1000": 9.7,
+     "p2000": 9.6,
+     "min_usage": false,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "aepn",
+     "rep": "Companion Energy",
+     "plan": "Companion Pro + Perks 3",
+     "term": 3,
+     "p500": 10.1,
+     "p1000": 9.7,
+     "p2000": 9.6,
+     "min_usage": false,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "aepn",
+     "rep": "GEXA ENERGY",
+     "plan": "Gexa Eco Choice 3",
+     "term": 3,
+     "p500": 10.1,
+     "p1000": 9.7,
+     "p2000": 9.6,
+     "min_usage": false,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "aepn",
+     "rep": "SMARTENERGY HOLDINGS LLC",
+     "plan": "SmartGreen 3",
+     "term": 3,
+     "p500": 10.3,
+     "p1000": 9.5,
+     "p2000": 9.1,
+     "min_usage": false,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "aepn",
+     "rep": "INFUSE ENERGY",
+     "plan": "Essential Infusion Flex",
+     "term": 1,
+     "p500": 10.3,
+     "p1000": 9.8,
+     "p2000": 9.5,
+     "min_usage": false,
+     "rate_type": "variable"
+    }
+   ]
+  },
+  "tnmp": {
+   "plans": 150,
+   "providers": 39,
+   "median": [
+    15.75,
+    14.7,
+    14.3
+   ],
+   "p10": [
+    13.19,
+    11.7,
+    11.8
+   ],
+   "min": [
+    12.4,
+    8.0,
+    10.5
+   ],
+   "fixed_share": 92.7,
+   "min_usage_share": 8.7,
+   "min_usage_median_500_vs_1000": 2.51,
+   "bait_in_top10": 8,
+   "terms": {
+    "1-6": 41,
+    "7-12": 53,
+    "13-24": 41,
+    "25+": 13
+   },
+   "cheapest_1000": [
+    {
+     "tdu": "tnmp",
+     "rep": "AP GAS & ELECTRIC (TX) LLC",
+     "plan": "Simple Saver 3",
+     "term": 3,
+     "p500": 21.3,
+     "p1000": 8.0,
+     "p2000": 13.9,
+     "min_usage": true,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "tnmp",
+     "rep": "Budget Power",
+     "plan": "Prime 12",
+     "term": 12,
+     "p500": 21.5,
+     "p1000": 8.2,
+     "p2000": 14.1,
+     "min_usage": true,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "tnmp",
+     "rep": "AP GAS & ELECTRIC (TX) LLC",
+     "plan": "SimpleSaver 12",
+     "term": 12,
+     "p500": 21.8,
+     "p1000": 8.5,
+     "p2000": 14.4,
+     "min_usage": true,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "tnmp",
+     "rep": "GEXA ENERGY",
+     "plan": "Gexa Choice Plus 12",
+     "term": 12,
+     "p500": 21.8,
+     "p1000": 8.5,
+     "p2000": 14.4,
+     "min_usage": true,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "tnmp",
+     "rep": "Express Energy",
+     "plan": "Flash Value 12",
+     "term": 12,
+     "p500": 22.0,
+     "p1000": 8.7,
+     "p2000": 14.6,
+     "min_usage": true,
+     "rate_type": "fixed"
+    }
+   ],
+   "cheapest_steady": [
+    {
+     "tdu": "tnmp",
+     "rep": "SOUTHERN FEDERAL POWER LLC",
+     "plan": "Variable Advantage",
+     "term": 1,
+     "p500": 12.4,
+     "p1000": 11.1,
+     "p2000": 10.5,
+     "min_usage": false,
+     "rate_type": "variable"
+    },
+    {
+     "tdu": "tnmp",
+     "rep": "JUST ENERGY",
+     "plan": "Sustainable Living Bundle - 3",
+     "term": 3,
+     "p500": 12.5,
+     "p1000": 11.3,
+     "p2000": 10.8,
+     "min_usage": false,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "tnmp",
+     "rep": "AMIGO ENERGY",
+     "plan": "Sustainable Lifestyle - 3",
+     "term": 3,
+     "p500": 12.6,
+     "p1000": 11.4,
+     "p2000": 10.9,
+     "min_usage": false,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "tnmp",
+     "rep": "TARA ENERGY",
+     "plan": "Sustainable Home Bundle - 3",
+     "term": 3,
+     "p500": 12.6,
+     "p1000": 11.4,
+     "p2000": 10.9,
+     "min_usage": false,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "tnmp",
+     "rep": "SMARTENERGY HOLDINGS LLC",
+     "plan": "SmartGreen 3",
+     "term": 3,
+     "p500": 12.6,
+     "p1000": 11.3,
+     "p2000": 10.7,
+     "min_usage": false,
+     "rate_type": "fixed"
+    }
+   ]
+  },
+  "lpl": {
+   "plans": 95,
+   "providers": 28,
+   "median": [
+    13.7,
+    13.1,
+    13.0
+   ],
+   "p10": [
+    11.7,
+    11.0,
+    11.2
+   ],
+   "min": [
+    11.2,
+    7.6,
+    10.4
+   ],
+   "fixed_share": 96.8,
+   "min_usage_share": 9.5,
+   "min_usage_median_500_vs_1000": 2.38,
+   "bait_in_top10": 7,
+   "terms": {
+    "1-6": 22,
+    "7-12": 34,
+    "13-24": 29,
+    "25+": 8
+   },
+   "cheapest_1000": [
+    {
+     "tdu": "lpl",
+     "rep": "AP GAS & ELECTRIC (TX) LLC",
+     "plan": "SimpleSaver 12",
+     "term": 12,
+     "p500": 20.1,
+     "p1000": 7.6,
+     "p2000": 13.9,
+     "min_usage": true,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "lpl",
+     "rep": "GEXA ENERGY",
+     "plan": "Gexa Choice Plus 12",
+     "term": 12,
+     "p500": 20.4,
+     "p1000": 7.6,
+     "p2000": 13.7,
+     "min_usage": true,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "lpl",
+     "rep": "CHARIOT ENERGY",
+     "plan": "GridPlus 12",
+     "term": 12,
+     "p500": 20.4,
+     "p1000": 7.6,
+     "p2000": 13.8,
+     "min_usage": true,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "lpl",
+     "rep": "JUST ENERGY",
+     "plan": "Smart Choice - 12",
+     "term": 12,
+     "p500": 21.9,
+     "p1000": 9.2,
+     "p2000": 15.3,
+     "min_usage": true,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "lpl",
+     "rep": "AMIGO ENERGY",
+     "plan": "Power Perks - 12",
+     "term": 12,
+     "p500": 21.9,
+     "p1000": 9.2,
+     "p2000": 15.3,
+     "min_usage": true,
+     "rate_type": "fixed"
+    }
+   ],
+   "cheapest_steady": [
+    {
+     "tdu": "lpl",
+     "rep": "GEXA ENERGY",
+     "plan": "Gexa Eco Choice 3",
+     "term": 3,
+     "p500": 11.2,
+     "p1000": 11.0,
+     "p2000": 10.9,
+     "min_usage": false,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "lpl",
+     "rep": "FRONTIER UTILITIES",
+     "plan": "Frontier Power Saver 3",
+     "term": 3,
+     "p500": 11.2,
+     "p1000": 11.0,
+     "p2000": 10.9,
+     "min_usage": false,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "lpl",
+     "rep": "Companion Energy",
+     "plan": "Companion Pro + Perks 3",
+     "term": 3,
+     "p500": 11.2,
+     "p1000": 11.0,
+     "p2000": 10.9,
+     "min_usage": false,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "lpl",
+     "rep": "SOUTHERN FEDERAL POWER LLC",
+     "plan": "SoFed Try Us Out - 3",
+     "term": 3,
+     "p500": 11.4,
+     "p1000": 10.9,
+     "p2000": 10.6,
+     "min_usage": false,
+     "rate_type": "fixed"
+    },
+    {
+     "tdu": "lpl",
+     "rep": "Companion Energy",
+     "plan": "Companion + Perks 6",
+     "term": 6,
+     "p500": 11.5,
+     "p1000": 11.3,
+     "p2000": 11.2,
+     "min_usage": false,
+     "rate_type": "fixed"
+    }
+   ]
+  }
+ },
+ "tdu_names": {
+  "oncor": "Oncor",
+  "cnp": "CenterPoint",
+  "aepc": "AEP Texas Central",
+  "aepn": "AEP Texas North",
+  "tnmp": "TNMP",
+  "lpl": "Lubbock Power & Light"
+ }
+}
