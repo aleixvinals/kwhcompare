@@ -9,6 +9,11 @@ _snaps = [_j.load(open(f)) for f in sorted(_g.glob("content/data/texas-index/*.j
 def _month_name(m):
     y, mm = m.split("-"); return f"{MONTHS[int(mm)-1]} {y}"
 
+def _rep(n):
+    if n != n.upper(): return n
+    keep = {"LLC", "LP", "TX", "AP", "II", "USA", "LLP"}
+    return " ".join(w if w.strip("(),.") in keep else w.capitalize() for w in n.split())
+
 def _c(x): return "–" if x is None else f"{x:.1f}¢"
 
 if _snaps:
@@ -21,15 +26,17 @@ if _snaps:
     bait_total = sum(T[k]["bait_in_top10"] for k in order)
     top10_total = sum(min(10, T[k]["plans"]) for k in order)
 
+    ex_k = max(order, key=lambda k: T[k]["cheapest_1000"][0]["p500"] / T[k]["cheapest_1000"][0]["p1000"])
+    ex = T[ex_k]["cheapest_1000"][0]
     lede = (f"In {MON} we analyzed all {W['plans']:,} standard residential plans listed on Power to Choose by "
-            f"{W['providers']} providers. The median plan costs <strong>{_c(W['median'][1])} per kWh at 1,000 kWh</strong>, "
-            f"but {_c(W['median'][0])} at 500 kWh, because {W['min_usage_share']:.0f}% of plans use bill credits or "
-            f"minimum-usage fees that only reward high usage.")
+            f"{W['providers']} providers. The median plan costs <strong>{_c(W['median'][1])} per kWh at 1,000 kWh</strong>. "
+            f"But the cheapest-looking plans are a different story: <strong>{bait_total} of the {top10_total}</strong> cheapest plans at "
+            f"1,000 kWh in each utility area cost at least 30% more per kWh if you use 500 kWh.")
 
     tiles = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in [
         ("Median price at 1,000 kWh", _c(W["median"][1])),
         ("Median price at 500 kWh", _c(W["median"][0])),
-        ("Plans with usage credits or fees", f"{W['min_usage_share']:.0f}%"),
+        ("Top-10 plans that jump at 500 kWh", f"{bait_total} of {top10_total}"),
         ("Standard plans analyzed", f"{W['plans']:,}")])
 
     rows = "".join(
@@ -58,7 +65,7 @@ if _snaps:
              + f'">{bars}</svg><figcaption>Median all-in price per kWh, including delivery charges, by monthly usage. Source: kWhCompare analysis of Power to Choose listings, {MON}.</figcaption></figure>')
 
     def plan_rows(ps, n=3):
-        return "".join(f"<tr><td>{e(p['rep'])}</td><td>{e(p['plan'])}</td><td class=\"num\">{p['term'] or '–'}</td>"
+        return "".join(f"<tr><td>{e(_rep(p['rep']))}</td><td>{e(p['plan'])}</td><td class=\"num\">{p['term'] or '–'}</td>"
                        f"<td class=\"num\">{p['p500']:.1f}¢</td><td class=\"num\">{p['p1000']:.1f}¢</td><td class=\"num\">{p['p2000']:.1f}¢</td></tr>"
                        for p in ps[:n])
     phead = ('<div class="scroll"><table><thead><tr><th>Provider</th><th>Plan</th><th class="num">Months</th>'
@@ -85,7 +92,7 @@ if _snaps:
         (f"What is the average electricity rate in Texas in {MON}?",
          f"Across the competitive Texas market, the median residential plan on Power to Choose costs {W['median'][1]:.1f} cents per kWh at 1,000 kWh a month in {MON}, including delivery charges. At 500 kWh the median is {W['median'][0]:.1f} cents."),
         ("Why do Texas plans cost more per kWh at 500 kWh?",
-         f"Many plans include a bill credit that applies only above a usage threshold, often 1,000 kWh, or a minimum-usage fee below it. {W['min_usage_share']:.0f}% of standard plans this month have one. For those plans, the median price at 500 kWh is {gap:.1f} times the price at 1,000 kWh." if gap else
+         f"Some plans include a bill credit that applies only above a usage threshold, often 1,000 kWh, or a minimum-usage fee below it. Only {W['min_usage_share']:.0f}% of standard plans have one this month, but {bait_total} of the {top10_total} cheapest plans at 1,000 kWh across utility areas cost at least 30% more per kWh at 500 kWh. For plans with credits or fees, the median price at 500 kWh is {gap:.1f} times the price at 1,000 kWh." if gap else
          "Many plans include bill credits that apply only above a usage threshold, or fixed monthly fees that weigh more on small bills."),
         ("Which Texas utility area has the cheapest electricity plans?",
          f"In {MON}, {N[cheapest_tdu]} has the lowest median price at 1,000 kWh ({T[cheapest_tdu]['median'][1]:.1f} cents) and {N[priciest_tdu]} the highest ({T[priciest_tdu]['median'][1]:.1f} cents). Delivery charges explain most of the gap."),
@@ -125,8 +132,8 @@ if _snaps:
   <p>Median price per kWh by usage, and the lowest price available at 1,000 kWh:</p>
   {table}
   <h2>The bill-credit effect</h2>
-  <p>Power to Choose sorts plans by their price at 1,000 kWh, and that's the number most ads show. {W['min_usage_share']:.0f}% of this month's standard plans have a bill credit or a minimum-usage fee, so their price changes sharply with usage.</p>
-  {f"<p>For those plans, the median price at 500 kWh is <strong>{gap:.1f} times</strong> their price at 1,000 kWh. " if gap else "<p>"}Among the 10 cheapest plans at 1,000 kWh in each utility area, <strong>{bait_total} of {top10_total}</strong> cost at least 30% more per kWh at 500 kWh.</p>
+  <p>Power to Choose sorts plans by their price at 1,000 kWh, and that's the number most ads show. Only {W['min_usage_share']:.0f}% of this month's standard plans have a bill credit or a minimum-usage fee, but they crowd the top of the list: among the 10 cheapest plans at 1,000 kWh in each utility area, <strong>{bait_total} of {top10_total}</strong> cost at least 30% more per kWh at 500 kWh.</p>
+  <p>Example: in the {N[ex_k]} area, the cheapest plan at 1,000 kWh this month is {e(_rep(ex['rep']))}'s {e(ex['plan'])} at {ex['p1000']:.1f}¢. At 500 kWh the same plan costs {ex['p500']:.1f}¢ per kWh: a ${ex['p500']*5:.0f} bill instead of the ${ex['p1000']*5:.0f} its 1,000 kWh price suggests{f", and the median plan in that area would cost ${T[ex_k]['median'][0]*5:.0f}" if T[ex_k]['median'][0] < ex['p500'] else ""}.{f" For plans like this, the median price at 500 kWh is {gap:.1f} times the price at 1,000 kWh." if gap else ""}</p>
   <p>If your usage drops below the credit threshold in spring or fall, the cheapest-looking plan can become one of the most expensive. Check your last 12 bills, then compare plans at your lowest month, not just at 1,000 kWh. Our <a href="/electricity-rates/texas/#texas-cities">Texas plan cost calculator</a> does this for any plan's EFL.</p>
   <h2>The cheapest plans, two ways</h2>
   <p>For each area: the plans that are cheapest at exactly 1,000 kWh, and the plans with the lowest <em>worst-case</em> price across 500, 1,000 and 2,000 kWh. The second list is usually the safer choice for homes whose usage changes with the seasons. Prices include delivery charges. We don't earn anything from these providers and this isn't a recommendation; always read the plan's Electricity Facts Label.</p>
