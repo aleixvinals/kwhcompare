@@ -2,7 +2,7 @@ name: Publish article
 
 on:
   schedule:
-    - cron: "0 13 * * 2"   # Tuesdays, 13:00 UTC (8 AM Texas time)
+    - cron: "0 13 1,15 * *"   # Tuesdays, 13:00 UTC (8 AM Texas time)
   workflow_dispatch: {}     # "Run workflow" button for manual runs
 
 permissions:
