@@ -129,7 +129,7 @@ def make_footer(arts):
       <li><a href="/texas/tdu-delivery-charges/">TDU delivery charges</a></li></ul></div>
     <div><h3>Guides</h3><ul>{g}<li><a href="/blog/">All guides →</a></li></ul></div>
     <div><h3>Company</h3><ul>
-      <li><a href="/about/">About</a></li><li><a href="/methodology/">How we calculate</a></li><li><a href="/contact/">Contact</a></li></ul>
+      <li><a href="/about/">About</a></li><li><a href="/methodology/">How we calculate</a></li><li><a href="/editorial-policy/">Editorial policy</a></li><li><a href="/contact/">Contact</a></li></ul>
       <h3>Legal</h3><ul><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li><li><a href="/legal-notice/">Legal notice</a></li></ul></div>
   </div>
   <div class="wrap foot-legal"><p>Results are estimates for educational purposes and aren't financial advice or offers from any provider. Your utility bill is the final word on what you owe. Rate data: U.S. Energy Information Administration and Public Utility Commission of Texas. © 2026 kWhCompare</p></div>

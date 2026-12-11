@@ -33,7 +33,21 @@ def fact_pack():
     from tx import TDU
     tdu = {t["name"]: {"fixed_usd_month": t["fixed"], "cents_per_kwh": t["kwh"],
                        "delivery_at_1000_kwh_usd": round(t["fixed"] + t["kwh"] * 10, 2), "outage_phone": t["phone"]} for t in TDU.values()}
+    idx = sorted(glob.glob("content/data/texas-index/*.json"))
+    texas_index = None
+    if idx:
+        d = json.load(open(idx[-1]))
+        texas_index = {
+            "what": "kWhCompare's own monthly analysis of every residential plan on Power to Choose (page: /texas-electricity-price-index/). Prices are all-in cents per kWh incl. delivery.",
+            "month": d["month"],
+            "statewide_median_cents_at_500_1000_2000_kwh": d["statewide"]["median"],
+            "statewide_plans": d["statewide"]["plans"],
+            "share_of_plans_with_bill_credits_or_min_usage_fees_pct": d["statewide"]["min_usage_share"],
+            "fixed_rate_share_pct": d["statewide"]["fixed_share"],
+            "median_by_utility_cents_at_500_1000_2000_kwh": {d["tdu_names"][k]: v["median"] for k, v in d["tdus"].items()},
+        }
     return {
+        "kwhcompare_texas_price_index": texas_index,
         "as_of": "Mid-2026 (EIA) and late summer 2026 (PUCT). Today's date: " + TODAY,
         "us_average_residential_rate_cents_kwh": 18.34,
         "texas_average_rate_cents_kwh": 15.94,
@@ -75,6 +89,8 @@ SEO
 VALUE (this is what decides whether the page deserves to rank and carry ads)
 - Give the article one clear, specific angle that generic articles on the topic lack: a decision rule, a break-even calculation,
   a comparison across states or utilities from the FACT PACK, or a step-by-step method the reader can apply to their own bill.
+- When the topic touches Texas plans or prices, use kwhcompare_texas_price_index from the FACT PACK (our own data, cite it as
+  "our Texas Electricity Price Index") and link to /texas-electricity-price-index/.
 - Include at least two worked examples with real arithmetic, using different situations (for example a small apartment and a large house).
 - Every section must add new, concrete information. No filler, no generic tips that would fit any energy article unless you quantify them.
 - Don't re-explain what an existing internal page already covers in depth; summarize in one or two sentences and link to it.

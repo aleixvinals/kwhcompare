@@ -370,3 +370,12 @@ article.prose img,article.prose svg,article.prose figure{max-width:100%}
 .gcard-grid + .ad, .tcard-grid + .ad{margin-top:2.75rem}
 .prose .scroll + h2{margin-top:1.6rem}
 section[id]{scroll-margin-top:84px}
+
+/* Texas Electricity Price Index */
+.chart .bar-a{fill:var(--warn)}
+.chart .bar-b{fill:var(--meter)}
+.chart .bar-c{fill:var(--save)}
+.legend{display:flex;flex-wrap:wrap;gap:1rem;font-size:.85rem;color:var(--ink-soft);margin:.5rem 0}
+.legend .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:.35rem;vertical-align:-1px}
+.legend .sw.bar-a{background:var(--warn)}.legend .sw.bar-b{background:var(--meter)}.legend .sw.bar-c{background:var(--save)}
+.prose h3{margin-top:1.6rem}

@@ -291,6 +291,9 @@ O_ADDR=", ".join(x for x in [OWN.get('street_address',''),(OWN.get('postal_code'
 O_TAX=OWN.get('tax_id','')
 LEGAL_UPDATED="October 11, 2026"
 owner_line=f"{O_NAME} ({O_PLACE})" if O_NAME else "kWhCompare"
+AUTHOR_NAME=O_NAME or "kWhCompare"
+AUTHOR_PATH="/author/"+slug(AUTHOR_NAME.replace("ñ","n")).strip("-")+"/" if O_NAME else "/about/"
+AUTHOR_LINK=f'<a href="{AUTHOR_PATH}">{AUTHOR_NAME}</a>'
 priv=f"""<p>Last updated {LEGAL_UPDATED}.</p>
 <h2>Who is responsible for your data</h2><p>kWhCompare.com is owned and operated by <strong>{O_NAME}</strong>, an individual based in {O_PLACE}, who is the data controller for this website. Contact: <a href="mailto:{O_EMAIL}">{O_EMAIL}</a>. See the <a href="/legal-notice/">legal notice</a> for full owner details.</p>
 <h2>What we collect</h2><p>Numbers you type into our calculators (state, kWh, bill amount, ESI ID) are processed in your browser and never sent to us. Your last entries may be remembered in your browser's local storage so you don't have to retype them; you can clear this in your browser settings. We don't ask for your name, address or bill.</p>
@@ -312,7 +315,30 @@ about=f"""<p>kWhCompare helps U.S. households answer a simple question: am I pay
 <p>We turn public data from the U.S. Energy Information Administration into plain-language rate comparisons for every state, and our free bill analyzer shows how your all-in rate compares with your state's average.</p>
 <h2>Who runs kWhCompare</h2><p>kWhCompare is an independent project created and run by <strong>{O_NAME}</strong>, based in {O_PLACE}. We don't sell electricity, and the estimates on this site aren't offers from any provider. The site is funded by advertising and, in some cases, affiliate links, which help keep every tool free.</p>
 <h2>Editorial standards</h2><p>Every figure on this site comes from a public, official source: the U.S. Energy Information Administration for state rates and bills, and the Public Utility Commission of Texas for Texas delivery charges and customer rules. Each guide lists its sources, shows its date and is updated when the underlying data changes. Advertisers and partners have no say over what we publish or how plans are ranked.</p>
-<p>Found an error? Write to <a href="mailto:{O_EMAIL}">{O_EMAIL}</a> and we'll correct it. Read more about <a href="/methodology/">our data and methodology</a>.</p>"""
+<p>Found an error? Write to <a href="mailto:{O_EMAIL}">{O_EMAIL}</a> and we'll correct it. Read more about <a href="/methodology/">our data and methodology</a>, our <a href="/editorial-policy/">editorial policy</a> and <a href="{AUTHOR_PATH}">who writes kWhCompare</a>.</p>"""
+author_pg=f"""<p><strong>{O_NAME}</strong> is the founder and editor of kWhCompare. He built the site's calculators, including the <a href="/#compare">electric bill analyzer</a>, the <a href="/electricity-rates/texas/#texas-cities">Texas plan cost calculator</a> and the <a href="/esi-id-lookup/">ESI ID decoder</a>, and he runs the monthly <a href="/texas-electricity-price-index/">Texas Electricity Price Index</a>, which analyzes every residential plan listed on Power to Choose.</p>
+<h2>What he does at kWhCompare</h2>
+<ul><li>Maintains the rate data: state averages from the U.S. Energy Information Administration and Texas delivery charges from the Public Utility Commission of Texas, updated after each scheduled change.</li>
+<li>Designs the formulas behind every calculator and documents them on the <a href="/methodology/">methodology page</a>.</li>
+<li>Is responsible for every guide published on the site and for correcting any error readers report.</li></ul>
+<h2>Why kWhCompare exists</h2>
+<p>Electricity plans, especially in Texas, are priced in ways that make honest comparison hard: bill credits that only apply above a usage threshold, minimum-usage fees and delivery charges that never appear in the headline price. kWhCompare shows the real number for your usage, with the math in the open.</p>
+<h2>Independence</h2>
+<p>{O_NAME} is based in {O_PLACE}. He has no ties to any electricity provider or utility, and no provider pays for placement on kWhCompare. Read the <a href="/editorial-policy/">editorial policy</a>.</p>
+<h2>Contact</h2>
+<p>Corrections, data questions or press: <a href="mailto:{O_EMAIL}">{O_EMAIL}</a>.</p>"""
+editorial=f"""<p>Last updated December 11, 2026.</p>
+<p>kWhCompare is edited by <a href="{AUTHOR_PATH}">{AUTHOR_NAME}</a>. This page explains where our numbers come from, how guides are produced and how we fix mistakes.</p>
+<h2>Sources</h2>
+<p>We use official and primary sources only: the U.S. Energy Information Administration for state rates and bills, the Public Utility Commission of Texas and its Power to Choose site for Texas rules, delivery charges and plan listings, and state regulators for retail-choice rules. Every guide lists its sources at the end.</p>
+<h2>Original data and calculations</h2>
+<p>Our calculators and the monthly <a href="/texas-electricity-price-index/">Texas Electricity Price Index</a> are built by kWhCompare from that public data. Formulas are documented on the <a href="/methodology/">methodology page</a>, and worked examples in guides use the same figures as our tools, so you can repeat the math with your own bill.</p>
+<h2>How guides are written</h2>
+<p>Guides are researched and drafted with the help of AI writing tools, working from a fixed set of official figures: the same data set our calculators use. Before a guide is published it must pass automated checks: its figures must match that data set, every internal link must point to a real page, and promotional or filler language is rejected. {AUTHOR_NAME} is responsible for what we publish and reviews guides when data changes or readers report a problem.</p>
+<h2>Updates and corrections</h2>
+<p>Each page shows the date it was last updated. When the EIA releases new averages or Texas delivery charges change (every March 1 and September 1), we update the affected pages. If you spot an error, write to <a href="mailto:{O_EMAIL}">{O_EMAIL}</a>; confirmed errors are corrected and the page date is updated.</p>
+<h2>Independence, advertising and affiliates</h2>
+<p>kWhCompare is funded by advertising and may use affiliate links. Advertisers, providers and partners never see content before publication and can't change our figures, rankings or conclusions. We don't accept payment for placement.</p>"""
 contact=f"""<p>Questions, corrections or partnership inquiries: <a href="mailto:{O_EMAIL}"><strong>{O_EMAIL}</strong></a></p>
 <p>We read every message and usually reply within two business days.</p>
 <p class="hint">kWhCompare.com is owned and operated by {O_NAME}, {O_PLACE}. See the <a href="/legal-notice/">legal notice</a>.</p>"""
@@ -334,14 +360,20 @@ METH="""<p>Last updated September 29, 2026.</p>
 <h2>Bill analyzer</h2><p>Your all-in rate is your total bill divided by kWh used. We compare it with your state average. In deregulated states, savings estimates assume the supply portion is roughly 55–60% of an all-in bill and that competitive fixed-rate plans typically undercut default supply prices by 10–20%. In regulated states we estimate savings from time-of-use rates, community solar and efficiency. All results are estimates, not offers.</p>
 <h2>Texas delivery charges and plan calculator</h2><p>Texas delivery (TDU) charges come from the Public Utility Commission of Texas residential rate summary and are updated after the scheduled March 1 and September 1 changes. The plan calculator adds the energy charge, base fee and delivery charges, subtracts any bill credit you enter, and divides by usage, the same way an Electricity Facts Label calculates average prices.</p>
 <h2>ESI ID decoder</h2><p>The decoder matches the first seven digits of an ESI ID to the published prefixes of Texas transmission and distribution utilities. It runs in your browser; we don't store what you enter.</p>
+<h2>Texas Electricity Price Index</h2><p>Each month we download every residential plan listed on Power to Choose and use the average prices at 500, 1,000 and 2,000 kWh from each plan's Electricity Facts Label, which already include bill credits, base fees and delivery charges. Spanish-language duplicates, prepaid and time-of-use plans are excluded. We report medians, 10th percentiles and minimums for each delivery utility, and the share of plans with bill credits or minimum-usage fees.</p>
 <h2>Guides</h2><p>Guides are based on official sources listed at the end of each article, including the EIA, the U.S. Department of Energy and PUCT rules. Worked examples show every assumption so you can repeat the math with your own numbers.</p>"""
 for p,t,d,b in [("/methodology/","Methodology and data sources","How kWhCompare calculates electricity rates, savings estimates and Texas plan costs.",METH),("/privacy/","Privacy policy","How kWhCompare handles your data, cookies and advertising.",priv),
                 ("/terms/","Terms of use","Terms of use for kWhCompare.",terms),
                 ("/about/","About kWhCompare","Who we are and where our electricity rate data comes from.",about),
                 ("/contact/","Contact","Contact kWhCompare.",contact),
-                ("/legal-notice/","Legal notice","Website owner, contact details and legal information for kWhCompare.com.",legal)]:
+                ("/legal-notice/","Legal notice","Website owner, contact details and legal information for kWhCompare.com.",legal),
+                ("/editorial-policy/","Editorial policy","How kWhCompare sources its data, writes its guides, stays independent and corrects errors.",editorial)]+([(AUTHOR_PATH,AUTHOR_NAME,f"{AUTHOR_NAME} is the founder and editor of kWhCompare, an independent U.S. electricity rate comparison site.",author_pg)] if O_NAME else []):
     write(p,simple(p,t,d,b)); paths.append(p)
 
+if O_NAME:
+    _ap='site'+AUTHOR_PATH+'index.html'; _ah=open(_ap).read()
+    _pl={"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":AUTHOR_NAME,"url":SITE+AUTHOR_PATH,"jobTitle":"Founder and editor","worksFor":{"@type":"Organization","name":"kWhCompare","url":SITE+"/"},"homeLocation":O_PLACE}}
+    open(_ap,'w').write(_ah.replace('</head>','<script type="application/ld+json">'+json.dumps(_pl)+'</script>\n</head>',1))
 exec(open('tx.py').read())
 open('site/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
   "\n".join(f'  <url><loc>{SITE}{p}</loc><lastmod>{ISO}</lastmod></url>' for p in paths)+'\n</urlset>\n')
@@ -664,7 +696,7 @@ for a in ARTICLES:
     path=f"/blog/{a['slug']}/"
     ld={"@context":"https://schema.org","@graph":[crumbs([("Home","/"),("Guides","/blog/"),(a['h1'],path)]),
         {"@type":"Article","headline":a['title'],"description":a['desc'],"datePublished":a['date'],"dateModified":a['date'],
-         "author":{"@type":"Organization","name":"kWhCompare","url":SITE+"/about/"},
+         "author":{"@type":"Person","name":AUTHOR_NAME,"url":SITE+AUTHOR_PATH},
          "publisher":{"@type":"Organization","name":"kWhCompare","url":SITE+"/"},"mainEntityOfPage":SITE+path,"inLanguage":"en-US"},
         {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":ans}} for q,ans in a['faq']]}]}
     # split body after the first h2 section to place a mid-article ad
@@ -681,7 +713,7 @@ for a in ARTICLES:
 <article class="content prose" style="border:0">
     <span class="kicker">{D.art_meta(a)[0]}</span>
     <h1 style="font-size:clamp(2rem,4.8vw,3.1rem)">{e(a['h1'][0].upper()+a['h1'][1:])}</h1>
-    <p class="hint" style="margin:0 0 1.2rem">By kWhCompare · Updated {nice(a['date'])} · {a['mins']} min read</p>
+    <p class="hint" style="margin:0 0 1.2rem">By {AUTHOR_LINK} · Updated {nice(a['date'])} · {a['mins']} min read</p>
     <p class="lede" style="max-width:62ch">{a['lede']}</p>
     {D.figure(D.art_meta(a)[1],"article-photo",True)}
     {ad(1,"in_article",False)}
@@ -860,3 +892,9 @@ home2=h_head+f'''<body>
 </html>'''
 write("/",home2)
 print("home v2 written")
+
+# ================= TEXAS ELECTRICITY PRICE INDEX =================
+exec(open('study.py').read())
+open('site/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
+  "\n".join(f'  <url><loc>{SITE}{p}</loc><lastmod>{ISO}</lastmod></url>' for p in paths)+'\n</urlset>\n')
+print("final pages:",len(paths))
